@@ -3,8 +3,8 @@ require __DIR__.'/inc.php';
 $buyer=currentBuyer();
 $items=cartItems($pdo);if(!$items){header('Location: cart.php');exit;}
 $paymentMethods=[
- 'momo_pay'=>['name'=>'MoMo Pay','details'=>'536580 - Jean Peresi'],
- 'ekash'=>['name'=>'eKash (MoMo)','details'=>'0789024222 - Jean Perisi BYIRINGIRO'],
+ 'momo_pay'=>['name'=>'MoMo Pay','details'=>'536580 - MASENGESHO Pacifique'],
+ 'ekash'=>['name'=>'eKash (MoMo)','details'=>'+250 792 359 800 - MASENGESHO Pacifique'],
 ];
 $subtotal=array_sum(array_map(fn($r)=>$r['price']*$r['qty'],$items));$delivery=DELIVERY_FEE;
 if($_SERVER['REQUEST_METHOD']==='POST'){
