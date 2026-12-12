@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        // IMAGE_NAME = 'testme'
+        IMAGE_NAME = 'TSAPERSHOP'
         SERVER_IP = '66.29.148.173'
         SSH_PORT = '21098'
         DEPLOY_DIR = '/home/cjwfktusal/tsapershop.cypadi.com'
@@ -45,21 +45,20 @@ pipeline {
         }
 
         // 4. Build Docker image locally
-        // stage('Build Docker Image') {
-        //     steps {
-        //         bat 'docker build -t %IMAGE_NAME%:%BUILD_NUMBER% .'
-        //     }
-        // }
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t %IMAGE_NAME%:%BUILD_NUMBER% .'
+            }
+        }
 
-        // // 5. Verify Docker image
-        // stage('Verify Docker Image') {
-        //     steps {
-        //         bat 'docker images %IMAGE_NAME%'
-        //     }
-        // }
+        // 5. Verify Docker image
+        stage('Verify Docker Image') {
+            steps {
+                bat 'docker images %IMAGE_NAME%'
+            }
+        }
 
         // 6. Deploy PHP application to Spaceship cPanel
-        /*
         stage('Deploy to Spaceship') {
             steps {
 
@@ -144,7 +143,6 @@ pipeline {
                 }
             }
         }
-        */
     }
 
     post {
