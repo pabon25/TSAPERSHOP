@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME = 'TSAPERSHOP'
+        IMAGE_NAME = 'tsapershop'
         SERVER_IP = '66.29.148.173'
         SSH_PORT = '21098'
         DEPLOY_DIR = '/home/cjwfktusal/tsapershop.cypadi.com'
