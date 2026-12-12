@@ -206,7 +206,7 @@ head(t('contact'), t('contactIntro'));
                 <a class="btn contact-whatsapp-button" href="<?=e($whatsappUrl)?>" target="_blank" rel="noopener noreferrer">
                     <?=e(t('contactWhatsapp'))?> <span aria-hidden="true">↗</span>
                 </a>
-                <span class="contact-phone">+250 789 024 222</span>
+                <span class="contact-phone">+250 792 359 800</span>
             </div>
             <div class="contact-response-note">
                 <span aria-hidden="true">⌖</span>
