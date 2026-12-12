@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e9e8dc"/><stop offset="1" stop-color="#bac6ad"/></linearGradient><linearGradient id="bottle" x2="1"><stop stop-color="#d3a266"/><stop offset=".5" stop-color="#f3d7a4"/><stop offset="1" stop-color="#b98652"/></linearGradient></defs>
+  <rect width="640" height="800" fill="url(#bg)"/><path d="M84 110h472v580H84z" fill="#faf8ed" opacity=".45"/>
+  <rect x="277" y="144" width="87" height="109" rx="13" fill="#584a39"/>
+  <path d="M294 126h135c16 0 27 12 27 28v17H294z" fill="#65513a"/>
+  <path d="M238 244h165v53H238z" rx="13" fill="#d7bf96" stroke="#a78d65" stroke-width="6"/>
+  <rect x="168" y="280" width="304" height="436" rx="75" fill="url(#bottle)" stroke="#a87e4d" stroke-width="9"/>
+  <path d="M188 349c0-27 20-47 48-47h22v378h-22c-28 0-48-20-48-47z" fill="#fff5df" opacity=".42"/>
+  <rect x="204" y="411" width="233" height="188" rx="14" fill="#f8f0df"/>
+  <path d="M243 452h153m-129 25h103" stroke="#73806a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M320 512c-29-42-77-3-1 56 77-53 29-97 1-56z" fill="#bd8c54"/>
+  <path d="M267 571h105" stroke="#b6a37e" stroke-width="4"/>
+</svg>

@@ -1,0 +1,108 @@
+-- Sample catalog, customer, order, and photo data converted from the supplied MySQL dump.
+-- Imported only into an empty shop database. Historical processor id 2 maps to the local seeded admin id 1.
+-- Admin credentials are intentionally kept local; expired password-reset tokens are not imported.
+INSERT OR IGNORE INTO categories (id, name_en, name_rw, slug, active, sort_order, created_at, department) VALUES
+    (1, 'Clothes', 'Imyenda', 'clothes', 1, 1, '2026-10-07 14:11:11', 'clothes_shoes'),
+    (2, 'Cosmetics', 'Ibikoresho by’ubwiza', 'cosmetics', 1, 2, '2026-10-07 14:11:11', 'cosmetics'),
+    (529, 'Watches', 'Amasaha', 'watches', 1, 0, '2026-10-08 10:35:28', 'clothes_shoes'),
+    (1877, 'Jeans', 'Amakoboyi', 'jeans', 1, 0, '2026-10-12 06:05:26', 'clothes_shoes');
+
+INSERT OR IGNORE INTO buyer_accounts (id, full_name, email, phone, password, created_at) VALUES
+    (2, 'MASENGESHO Pacifique', 'mapaci25@gmail.com', NULL, '$2y$10$m/dr4NXAqMNeKZ5WVdQsQ.GlHhAGPVaSS.p4/fBQzzKrkMaM5zKRK', '2026-10-11 18:37:05');
+
+INSERT OR IGNORE INTO products (id, name_en, name_rw, price, stock, image, created_at, category_id, description, description_rw) VALUES
+    (6, 'Classic Leather Watch', 'Isaha ifite umukandara w''uruhu', 25000, 14, '54954ad08c8c6557b56dde08ec181f53.jpg', '2026-10-09 12:51:37', 529, 'Discover timeless style with this Classic Leather Watch. It features a clean and elegant dial, a comfortable leather strap, and a stylish design suitable for both casual and formal occasions. Its lightweight design makes it comfortable for everyday wear. Available in a classic design that pairs well with shirts, trousers, and other outfits.', 'Menya ubwiza bw''iyi saha ifite umukandara w''uruhu. Ifite isura nziza kandi yoroshye, umukandara woroshye kwambara, n''imiterere ihuza n''imyambaro isanzwe ndetse n''iy''akazi. Yoroshye kandi ibereye kwambara buri munsi.'),
+    (7, 'Luxury Gold Watch', 'Isaha nziza isa na zahabu', 45000, 10, 'fc4466f1de37d2a7196ccb15c20566e4.jpg', '2026-10-09 12:51:37', 529, 'Add a touch of luxury to your appearance with this elegant gold-tone watch. Its attractive finish and sophisticated design make it a great accessory for meetings, celebrations, dinners, and special events. It can be paired with formal clothing or smart casual outfits. A stylish gift choice for someone special.', 'Ongera ubwiza ku myambarire yawe ukoresheje iyi saha isa na zahabu. Ifite imiterere y''akataraboneka kandi ibereye inama, ibirori, amafunguro y''umwihariko n''ibindi bihe byihariye. Ihuzwa n''imyambaro y''akazi cyangwa isanzwe y''ubwiza. Ni impano nziza wahitira umuntu ukunda.'),
+    (8, 'Womens Elegant Watch', 'Isaha nziza y''abagore', 30000, 12, 'b471209e316bffa30d16b190b56aebd6.jpg', '2026-10-09 12:51:37', 529, 'Complete your look with this elegant women''s watch. Designed with a stylish dial and a fashionable strap, it is suitable for work, outings, meetings, and special occasions. Its versatile appearance makes it easy to combine with dresses, skirts, and other modern outfits. An excellent accessory for women who appreciate simple and elegant fashion.', 'Rangiza neza imyambaro yawe ukoresheje iyi saha y''abagore. Ifite isura nziza n''umukandara ugezweho, ikaba ibereye akazi, gusohoka, inama n''ibirori. Ihuzwa n''imyenda y''ubwoko butandukanye. Ni igikoresho cyiza ku bagore bakunda imyambarire yoroshye kandi y''ubwiza.'),
+    (9, 'Mens Sport Watch', 'Isaha ya siporo y''abagabo', 35000, 8, '403b4bcec8bd40758d43c72efd27e324.jpg', '2026-10-09 12:51:37', 529, 'Choose this sporty men''s watch for an active and modern lifestyle. Its bold appearance and practical design make it suitable for casual outings, daily activities, and sports-inspired outfits. The comfortable strap and easy-to-read dial provide convenience throughout the day. Please check the product specifications for water resistance and additional functions before purchase.', 'Hitamo iyi saha ya siporo y''abagabo ikwiranye n''ubuzima bugezweho. Ifite isura ikomeye n''imiterere ibereye gusohoka, ibikorwa bya buri munsi n''imyambaro ya siporo. Umukandara wayo uroroshye kandi imibare yayo yoroshye gusoma. Banza urebe ibisobanuro byayo niba ushaka kumenya niba ishobora gukoreshwa mu mazi n''ibindi ikora.'),
+    (10, 'Minimalist Silver Watch', 'Isaha isa na feza', 28000, 14, '3d4bffa750084f7352e947f72415b098.webp', '2026-10-09 12:51:37', 529, 'Enjoy a clean and modern appearance with this minimalist silver-tone watch. Its simple dial and refined finish make it suitable for everyday use, office wear, and formal occasions. The understated design combines easily with different clothing styles and accessories. A practical option for customers who prefer a neat and sophisticated look.', 'Iyi saha isa na feza ifite imiterere yoroshye kandi igezweho. Isura yayo itarimo imitako myinshi ituma ibera kwambara buri munsi, ku kazi no mu birori. Ihuzwa n''imyambaro n''imitako itandukanye. Ni amahitamo meza ku bantu bakunda ubwiza bworoheje kandi buteye neza.'),
+    (11, 'Moisturizing Face Cream', 'Amavuta agenewe uruhu rwo mu maso', 12000, 20, '54b2b07a836cdadb923757bd750d8113.jpg', '2026-10-09 12:51:37', 2, 'Keep your skincare routine simple with this moisturizing face cream. It is designed to help maintain skin hydration and leave the skin feeling soft and comfortable. Apply an appropriate amount to clean skin according to the instructions on the packaging. Check the ingredients before use, especially if you have sensitive skin. Product results may vary depending on individual skin type.', 'Koroshya uburyo witaho uruhu ukoresheje aya mavuta yo mu maso. Yagenewe gufasha uruhu kugumana ubuhehere no gutuma rworoha. Koresha ingano ikwiye ku ruhu rusukuye ukurikije amabwiriza ari ku gapfunyika. Banza urebe ibiyagize mbere yo kuyakoresha, cyane cyane niba ufite uruhu rwumva ibintu vuba. Uko akora bishobora gutandukana bitewe n''ubwoko bw''uruhu.'),
+    (12, 'Matte Lipstick', 'Umutuku wo kwisiga ku minwa', 8000, 23, 'df304b1173ea736169141580a5b645ed.jpg', '2026-10-09 12:51:37', 2, 'Enhance your makeup look with this matte lipstick. Its non-glossy finish gives your lips a polished appearance and complements both everyday makeup and special-occasion styles. Apply evenly to clean, dry lips and reapply when needed. Choose a shade that matches your personal style. Check the packaging for ingredients and usage instructions.', 'Ongera ubwiza bwo kwisiga ukoresheje uyu mutuku wo ku minwa. Utanga isura itarabagiranye kandi ihuza n''uburyo bwo kwisiga bwa buri munsi cyangwa ubw''ibirori. Wisige ku minwa isukuye kandi yumye, wongereho igihe bikenewe. Hitamo ibara rihuye n''uburyo ukunda kwambara. Reba ibiyagize n''amabwiriza ari ku gapfunyika.'),
+    (13, 'Daily Body Lotion', 'Amavuta yo kwita ku ruhu rw''umubiri', 10000, 18, '7d5e37b87a911ee9a02006ce12050439.jpg', '2026-10-09 12:51:37', 2, 'Care for your skin with this daily body lotion. Its moisturizing formula is designed to help keep the skin soft and smooth after bathing or during your regular skincare routine. Apply to clean skin and massage gently until absorbed. Use according to the product label and select a formula appropriate for your skin type.', 'Itaho uruhu rw''umubiri ukoresheje aya mavuta ya buri munsi. Yagenewe gufasha uruhu kugumana ubworoherane nyuma yo kwiyuhagira cyangwa mu gihe witaho uruhu rwawe. Yisige ku ruhu rusukuye, uyakube buhoro kugeza yinjiye mu ruhu. Koresha ukurikije amabwiriza ari ku gapfunyika kandi uhitemo ajyanye n''ubwoko bw''uruhu rwawe.'),
+    (14, 'Facial Cleanser', 'Igikoresho cyoza uruhu rwo mu maso', 9000, 15, 'b99591241f335738c338a6350679f554.jpg', '2026-10-09 12:51:37', 2, 'Refresh your skincare routine with this facial cleanser. It is intended to remove everyday dirt, excess oil, and makeup residue from the skin. Follow the packaging instructions, rinse thoroughly, and avoid direct contact with the eyes. Choose a cleanser suitable for your skin type and discontinue use if irritation occurs.', 'Ongera isuku y''uruhu rwo mu maso ukoresheje iki gikoresho cyoza uruhu. Kigenewe gufasha gukuraho umwanda, amavuta arenze ku ruhu n''ibisigazwa byo kwisiga. Kurikiza amabwiriza ari ku gapfunyika, woge neza kandi wirinde ko kigera mu maso imbere. Hitamo igikwiriye ubwoko bw''uruhu rwawe kandi uhagarike kugikoresha niba gitera uburakari ku ruhu.'),
+    (15, 'Womens Perfume', 'Parufe y''abagore', 22000, 10, '47bde3c9bf1fe2416964b177d491a7d8.jpg', '2026-10-09 12:51:37', 2, 'Add a finishing touch to your personal style with this women''s perfume. Its fragrance is suitable for daily wear, outings, celebrations, and special occasions. Apply a small amount according to your preference and store the bottle away from direct sunlight and heat. Check the bottle or packaging for fragrance notes, volume, and ingredients.', 'Ongera ubwiza ku myambarire yawe ukoresheje iyi parufe y''abagore. Impumuro yayo ishobora gukoreshwa buri munsi, mu gusohoka, mu birori no mu bihe byihariye. Wisige ingano nto ukurikije uko ubishaka kandi ubike icupa ahatagera izuba ryinshi cyangwa ubushyuhe. Reba ku icupa cyangwa ku gapfunyika kugira ngo umenye ubwoko bw''impumuro, ingano n''ibiyigize.'),
+    (16, 'Mens Casual Shirt', 'Ishati isanzwe y''abagabo', 18000, 13, '56c757b796c0b1087346d4c1728383f3.jpg', '2026-10-09 12:51:37', 1, 'Upgrade your everyday wardrobe with this men''s casual shirt. Its versatile style makes it suitable for casual outings, social gatherings, and relaxed office environments. Pair it with jeans, chinos, or formal trousers for different looks. Please check the available sizes, colors, fabric details, and washing instructions before ordering.', 'Ongera imyenda yawe ukoresheje iyi shati isanzwe y''abagabo. Imiterere yayo ituma ibera gusohoka, guhura n''inshuti no kujya ku kazi ahantu hatari imihango ikomeye. Ushobora kuyambara hamwe na jini cyangwa ipantalo isanzwe. Banza urebe ingano, amabara, ubwoko bw''igitambaro n''amabwiriza yo kuyimesa mbere yo kuyitumiza.'),
+    (17, 'Womens Elegant Dress', 'Umwenda mwiza w''abagore', 30000, 10, '7499c990a184a90b68addd0c0cb43229.webp', '2026-10-09 12:51:37', 1, 'Make a stylish impression with this elegant women''s dress. It is a versatile fashion choice for parties, celebrations, dinners, and other special occasions. Combine it with suitable shoes, a handbag, and accessories to complete your outfit. Check the available sizes, color options, fabric composition, and care instructions before placing your order.', 'Garagaza ubwiza ukoresheje uyu mwenda mwiza w''abagore. Ubereye ibirori, amafunguro y''umwihariko n''ibindi bihe by''ingenzi. Ushobora kuwuhuza n''inkweto nziza, isakoshi n''imitako kugira ngo urangize imyambarire yawe. Banza urebe ingano zihari, amabara, ubwoko bw''igitambaro n''amabwiriza yo kuwitaho mbere yo gutumiza.'),
+    (18, 'Classic Blue Jeans', 'Ipantalo ya Jini y''ubururu', 25000, 9, 'c0a074c9dc6ad040a4227a3aa7c1b74f.webp', '2026-10-09 12:51:37', 1, 'Add a versatile essential to your wardrobe with these classic blue jeans. Their timeless style makes them easy to combine with T-shirts, shirts, jackets, and casual footwear. Suitable for everyday outings and relaxed occasions, they offer a practical option for different personal styles. Check waist sizes, available fits, fabric composition, and washing instructions before purchase.', 'Ongera umwenda w''ingenzi mu myambaro yawe ukoresheje iyi pantalo ya Jini y''ubururu. Ihuzwa n''ama-T-shirt, amashati, amakoti n''inkweto zisanzwe. Ibereye gusohoka no kwambara buri munsi. Banza urebe ingano y''ikibuno, uko ikwira umubiri, ubwoko bw''igitambaro n''amabwiriza yo kuyimesa mbere yo kuyigura.'),
+    (19, 'Womens Casual T-Shirt', 'T-shirt isanzwe y''abagore', 12000, 20, '8601cc31e5e8eea14612b72d29e68da1.webp', '2026-10-09 12:51:37', 1, 'Enjoy a comfortable everyday look with this women''s casual T-shirt. Its simple design makes it easy to pair with jeans, skirts, shorts, or casual trousers. Suitable for daily activities, shopping, travel, and relaxed outings. Check the available sizes, colors, fabric details, and washing instructions to choose the right option for you.', 'Iyi T-shirt y''abagore igufasha kugira imyambarire yoroshye kandi ibereye buri munsi. Imiterere yayo yoroshye ituma ihuzwa na jini, amajipo, amakabutura cyangwa amapantalo asanzwe. Ibereye ibikorwa bya buri munsi, guhaha, ingendo no gusohoka. Reba ingano, amabara, ubwoko bw''igitambaro n''amabwiriza yo kuyimesa kugira ngo uhitemo ikubereye.'),
+    (20, 'Mens Formal Trousers', 'Ipantalo y''abagabo y''akazi', 22000, 9, '0e9e2bce86515f45b1b3dfc4f797c6e8.jpg', '2026-10-09 12:51:37', 1, 'Complete your professional wardrobe with these men''s formal trousers. Their smart appearance makes them suitable for office work, meetings, ceremonies, and formal events. Pair them with a dress shirt, belt, and formal shoes for a coordinated outfit. Check the available waist sizes, colors, fabric details, and care instructions before ordering.', 'Rangiza imyambaro yawe y''akazi ukoresheje iyi pantalo y''abagabo. Ifite isura y''icyubahiro kandi ibereye akazi, inama, imihango n''ibirori bisaba kwambara neza. Yambare hamwe n''ishati y''akazi, umukandara n''inkweto ziboneye. Banza urebe ingano z''ikibuno, amabara, ubwoko bw''igitambaro n''amabwiriza yo kuyitaho mbere yo kuyitumiza.'),
+    (21, 'Jeans For Men', 'Amakoboyi yabahungu', 15000, 50, '4955bc7b1bb94c17120bb8eecd0bca74.jpg', '2026-10-12 06:07:05', 1877, '', '');
+
+INSERT OR IGNORE INTO orders (id, customer, phone, address, total, status, created_at, created_by, processed_by, buyer_id) VALUES
+    (2, 'RP Tumba Collage', '0792359800', 'Outside Kigali - Rulindo/Tumba', 56000, 'delivered', '2026-10-09 15:12:18', NULL, 1, NULL),
+    (3, 'MASENGESHO Pacifique', '0792359800', 'Outside Kigali - Kigali', 34000, 'delivered', '2026-10-10 07:04:39', NULL, 1, NULL),
+    (4, 'MASENGESHO Pacifique', '0792359800', 'Nyagatare - Kigali', 51000, 'delivered', '2026-10-11 10:25:56', NULL, 1, NULL),
+    (6, 'MASENGESHO Pacifique', '0792359800', 'Nyagatare - Kigali', 37000, 'delivered', '2026-10-12 05:59:19', NULL, 1, NULL);
+
+INSERT OR IGNORE INTO order_items (id, order_id, product_id, name, price, qty, category_id) VALUES
+    (2, 2, 12, 'Matte Lipstick', 8000, 1, 2),
+    (3, 2, 18, 'Classic Blue Jeans', 25000, 1, 1),
+    (4, 2, 20, 'Mens Formal Trousers', 22000, 1, 1),
+    (5, 3, 12, 'Matte Lipstick', 8000, 1, 2),
+    (6, 3, 18, 'Classic Blue Jeans', 25000, 1, 1),
+    (7, 4, 6, 'Classic Leather Watch', 25000, 1, 529),
+    (8, 4, 18, 'Classic Blue Jeans', 25000, 1, 1),
+    (9, 6, 16, 'Mens Casual Shirt', 18000, 2, 1);
+
+INSERT OR IGNORE INTO product_images (id, product_id, image, sort_order) VALUES
+    (402, 20, '153b0263331b058b84a4f8165c629366.jpg', 1),
+    (403, 20, '4e4242a1718dd0aed02df2e4d128d7da.jpg', 2),
+    (404, 20, '048881598cd350e808ac323f390eac2b.jpg', 3),
+    (423, 19, 'c4ccabd6ffd91f048e14901d6ffa3012.jpg', 1),
+    (424, 19, '3d8201e93db7e9fe15083fe3266e9410.jpg', 2),
+    (425, 19, '22ded9f045ee20b5378176505068ac86.webp', 3),
+    (450, 20, '0e9e2bce86515f45b1b3dfc4f797c6e8.jpg', 0),
+    (459, 19, '8601cc31e5e8eea14612b72d29e68da1.webp', 0),
+    (483, 18, 'c0a074c9dc6ad040a4227a3aa7c1b74f.webp', 0),
+    (484, 18, '77db545357c1040df6ab54dc90796a40.webp', 1),
+    (485, 18, '56c3f0cff788a1964d288055604546d1.webp', 2),
+    (489, 6, '54954ad08c8c6557b56dde08ec181f53.jpg', 0),
+    (490, 6, '592752da1970fb32e74b2995533c9342.jpg', 1),
+    (491, 6, '6967127328371dd2c407c8876118227e.jpg', 2),
+    (492, 6, '3bbfdf2158a24d3cab6dbd340b860a9e.jpg', 3),
+    (497, 7, 'fc4466f1de37d2a7196ccb15c20566e4.jpg', 0),
+    (498, 7, '7264da490f279065c7bf0b8b3fd67a18.jpg', 1),
+    (499, 7, '4c23c37c1d0fa7709f38f56df4eb5ecd.jpg', 2),
+    (500, 7, '42310c1471d3e84ea32ce5a2311f1adc.jpg', 3),
+    (504, 17, '7499c990a184a90b68addd0c0cb43229.webp', 0),
+    (505, 17, 'b958ec71d678bb2f463bb4b7a5006ecf.webp', 1),
+    (506, 17, '27de788f25267e12d7b624c010c4f70f.jpg', 2),
+    (507, 17, '185203de61dd07ecbbc963e6ce17eb4c.jpg', 3),
+    (512, 8, 'b471209e316bffa30d16b190b56aebd6.jpg', 0),
+    (513, 8, '7d69083a157de041feafc8859948ba21.jpg', 1),
+    (514, 8, '1d87aaa12409481bd8c04b14a0831e7f.jpg', 2),
+    (515, 8, 'aa93d5b643eca75839dfe316b416f3f1.jpg', 3),
+    (519, 9, '403b4bcec8bd40758d43c72efd27e324.jpg', 0),
+    (520, 9, '962093514b7a41d55fede3514e2e7d16.jpg', 1),
+    (521, 9, '740030cf39f4e7c0d9e55d9d382abcce.webp', 2),
+    (525, 10, '3d4bffa750084f7352e947f72415b098.webp', 0),
+    (526, 10, '05c52b7328523aff0ae36f3ef305b57f.webp', 1),
+    (527, 10, '63d4bea6059cca8843f2218da8926dc3.jpg', 2),
+    (528, 10, '50a3482b44f653ce6a8db0ec255fbf7e.jpg', 3),
+    (532, 11, '54b2b07a836cdadb923757bd750d8113.jpg', 0),
+    (533, 11, '9e866f5257f74a21d057fe4b2bd28d50.jpg', 1),
+    (534, 11, 'fa2e856c92e61d8c7fe430e38daf0741.jpg', 2),
+    (535, 11, 'a0fd1de487fa7c6512e7482af367736d.jpg', 3),
+    (539, 12, 'df304b1173ea736169141580a5b645ed.jpg', 0),
+    (540, 12, '401d87b0bdeb4ab07c82c85b1a13401e.jpg', 1),
+    (541, 12, '9250a68fff2410d52a6653434ece98cf.webp', 2),
+    (545, 16, '56c757b796c0b1087346d4c1728383f3.jpg', 0),
+    (546, 16, '0059e066d86e81745c6acf6ea536ff01.jpg', 1),
+    (547, 16, 'fe96f73640dc944e6298ca5a07a0a571.jpg', 2),
+    (548, 16, 'ae8c51ccea61bbbae39e6441f46d5b23.jpg', 3),
+    (552, 15, '47bde3c9bf1fe2416964b177d491a7d8.jpg', 0),
+    (553, 15, '0c71745fa13e86625c2b0830c88e98f3.jpg', 1),
+    (554, 15, '1d86a40b87fcf593febbdecf9744832f.jpg', 2),
+    (555, 15, 'a450326af5eb561910dd835e2d842424.jpg', 3),
+    (559, 14, 'b99591241f335738c338a6350679f554.jpg', 0),
+    (560, 14, '12db11a9684574ea954c7c450a8c3d57.jpg', 1),
+    (561, 14, '4ea20e93121b4e2a1f3246dce1b1487e.jpg', 2),
+    (562, 14, '559d1c51eae04f41bd3937855f99031a.jpg', 3),
+    (566, 13, '7d5e37b87a911ee9a02006ce12050439.jpg', 0),
+    (567, 13, '78ebd6df49028603755b9087811840d1.jpg', 1),
+    (568, 13, 'd475aec66c7b0e9929b70b8d3bb2d665.jpg', 2),
+    (569, 13, 'e350966e5f3eba97ee4c2d4640fa0baa.jpg', 3),
+    (836, 21, '4955bc7b1bb94c17120bb8eecd0bca74.jpg', 0),
+    (837, 21, 'c644c4971ba67c094594f3ed3e2f987f.webp', 1),
+    (838, 21, '5b3c609244b7e706606df7943b1f721e.webp', 2),
+    (839, 21, 'dd2ddb1442ddb1475aa510b4dcf27bad.jpg', 3);
