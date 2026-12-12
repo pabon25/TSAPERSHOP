@@ -1,0 +1,9 @@
+/vendor/
+/node_modules/
+/.env
+/.env.*
+!/.env.example
+/storage/*.sqlite
+/storage/*.sqlite-shm
+/storage/*.sqlite-wal
+/storage/*.sqlite-journal

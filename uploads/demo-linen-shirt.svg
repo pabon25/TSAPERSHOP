@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e5e8dc"/><stop offset="1" stop-color="#bdcbbc"/></linearGradient>
+    <linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#f2e8d4"/><stop offset="1" stop-color="#d7c9ae"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="640" height="800" fill="url(#bg)"/>
+  <circle cx="520" cy="148" r="116" fill="#f4eedf" opacity=".46"/>
+  <path d="M70 656c93-38 175-51 269-46 92 5 155 24 231 57v133H70z" fill="#758876" opacity=".5"/>
+  <ellipse cx="322" cy="660" rx="176" ry="33" fill="#435449" opacity=".28" filter="url(#shadow)"/>
+  <path d="M234 225 167 268l-72 183 83 34 49-92 1 261h197l1-261 49 92 83-34-72-183-67-43-74 44-72-44z" fill="url(#shirt)" stroke="#c4b69e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m239 226 20 76 62 52 62-52 20-76-42 22-40-20-40 20z" fill="#f6efdf" stroke="#c4b69e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m320 354-1 298m-72-202h28m92 0h28" fill="none" stroke="#b1a387" stroke-width="4" opacity=".75"/>
+  <circle cx="329" cy="396" r="4" fill="#9f8c6d"/><circle cx="329" cy="443" r="4" fill="#9f8c6d"/><circle cx="329" cy="490" r="4" fill="#9f8c6d"/><circle cx="329" cy="537" r="4" fill="#9f8c6d"/>
+  <path d="M248 596h56v55h-56z" fill="none" stroke="#b1a387" stroke-width="3"/>
+  <path d="m145 92 13 25 28 4-20 19 5 27-26-13-25 13 5-27-20-19 28-4z" fill="#fffaf0" opacity=".8"/>
+</svg>

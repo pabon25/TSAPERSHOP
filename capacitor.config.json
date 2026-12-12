@@ -1,0 +1,13 @@
+{
+  "appId": "rw.rwandanzizagroup",
+  "appName": "TSAPER SHOP",
+  "webDir": "www",
+  "server": {
+    "url": "https://rwandanzizagroup.rw",
+    "cleartext": false,
+    "allowNavigation": [
+      "rwandanzizagroup.rw",
+      "www.rwandanzizagroup.rw"
+    ]
+  }
+}
