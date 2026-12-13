@@ -1,54 +1,528 @@
-# TSAPER SHOP
+# TSAPER SHOP --- DevOps Implementation Report
 
-Responsive PHP and SQLite shop for clothing and cosmetics, with English and Kinyarwanda storefront text, stock-aware carts, WhatsApp checkout, admin product/category management, and sales reports.
+**Individual DevOps Project**\
+**Course:** ITLDO801 -- Development Operations\
+**Student:** MASENGESHO Pacifique\
+**Registration Number:** 26RP00185\
+**Class:** L8 Y4 IT (IT B-tech)\
+**Project:** TSAPER SHOP\
+**Submission date:** 15 December 2026
 
-The shop is located in **NYAGATARE Near Bus Park**.
+------------------------------------------------------------------------
 
-## Setup with XAMPP
+## 1. Project Overview
 
-1. Start Apache. MySQL is not used.
-2. Enable `pdo_sqlite` in the PHP configuration used by Apache (for XAMPP, uncomment `extension=pdo_sqlite` in `php.ini`) and restart Apache.
-3. On first request, the application creates `storage/tsaper-shop.sqlite` and initializes its schema. It imports the supplied shop sample into an empty catalog, including products, photos, customer, and order history. Sample administrator credentials and expired password-reset tokens are not imported; the local `admin` / `admin123` and `manager` / `manager123` accounts remain available. Ensure PHP can write to `storage/`. The SQLite file is blocked from direct web access. Set the `SQLITE_PATH` server environment variable to use a different database file; for security, keep custom database files outside the public web root.
-4. The sample is imported only once and only when the SQLite database has no products, orders, or buyer accounts. Existing MySQL data is not automatically migrated; back it up and export it before switching from MySQL.
-5. Ensure the project directory is writable by Apache so product photos can be saved in `uploads/`.
-6. Visit the project in a browser. Open `/admin/`. The included seed data creates a default administrator (`admin` / `admin123`) and a manager account (`manager` / `manager123`), and you can change their email addresses or passwords from the **Profile** link after signing in. Administrators can add manager accounts and choose each manager's additional access from **Managers**: product/stock management, category management, and sales reports. These permissions can also be changed for existing managers. Users with product/stock access can record incoming stock from **Products & Stock** by selecting a product and quantity, without editing its details. All managers can process orders and record in-store sales from **Orders**. Orders record the staff account that created and last processed them; administrators can filter order records and reports by user.
+TSAPER SHOP is a responsive e-commerce web application for fashion
+products and cosmetics. Customers can browse product categories, view
+product details, add items to a shopping cart and submit orders. The
+storefront supports English and Kinyarwanda.
 
-Online orders are recorded and stock is reduced when the customer submits checkout, then the order details open in WhatsApp to **+250 792 359 800**. Checkout customers choose MoMo Pay (**536580**, MASENGESHO Pacifique) or eKash MoMo (**+250 792 359 800**, MASENGESHO Pacifique); the selected payment recipient is included in the WhatsApp order. Payment is arranged manually with the shop; checkout does not charge the customer. In-store sales are recorded from **Orders**, immediately marked delivered, attributed to the signed-in staff account, and deducted from stock. Admin reports include daily, weekly, monthly, and yearly views with overall totals, category performance, and popular products. Popular storefront recommendations are ranked from non-cancelled order quantities.
+The purpose of this individual DevOps project is to apply DevOps
+practices to the application's software delivery lifecycle: planning,
+source-code management, container image building, automated pipeline
+execution, security dependency checks, deployment and monitoring.
 
-New products require one JPEG, PNG, or WebP cover photo and at least two additional photos (up to eight photos total, maximum 5 MB each). The cover is managed separately and is used as the storefront image. Customers can open a product detail page from its photo or name, browse the product gallery, read its description in English or Kinyarwanda, and choose **Add to cart** or **Order now**. Existing products retain their current cover unless a replacement is uploaded; the gallery table is created and backfilled automatically on application startup.
+The implementation uses Jira for project planning, Git and GitHub for
+source-code management, Jenkins for pipeline automation, Docker for
+containerization, Docker Hub for image storage, and a Linux-based
+Spaceship/cPanel hosting environment for the live website.
 
-The app uses relative links and works in a project subdirectory such as `http://localhost/TSAPERSHOP/`. Apache URL rewriting is enabled in `.htaccess` for category and product pages; `/robots.txt` and `/sitemap.xml` are generated from the active categories and products. For production, set `SITE_URL` in the web-server environment to the public application URL (including a subdirectory if applicable), for example `SetEnv SITE_URL https://shop.example.com` in the site's Apache configuration. Without it, the sitemap and robots file use the validated current request host, which supports local XAMPP testing.
+## 2. Project Resources
 
-Public shop pages provide canonical URLs and search metadata; active categories have their own descriptive titles and are linked from the storefront navigation and sitemap. Public pages also identify the shop using Organization and WebSite structured data. After deploying to a publicly accessible domain with `SITE_URL` set, verify the domain in Google Search Console and submit `https://your-domain.example/sitemap.xml`. Google decides automatically whether to show category sitelinks for a brand search; these improvements help it understand the site but cannot guarantee a particular search-result layout or timing.
+  ----------------------------------------------------------------------------------------------------
+  Resource                            Link
+  ----------------------------------- ----------------------------------------------------------------
+  Live application                    <https://tsapershop.cypadi.com/>
 
-Customers can optionally create an account or sign in from **My account**. Signed-in purchases appear in their order dashboard with item details and status progress. Guest checkout remains available without registration; guests can look up order status from **My account** using the order number and the phone number entered at checkout. Order tracking shows order progress, with completion indicated when staff mark the order delivered.
+  GitHub source repository            <https://github.com/pabon25/TSAPERSHOP>
 
-## Android and iOS apps with Capacitor
+  Docker Hub repository               <https://hub.docker.com/repository/docker/bleccy25/tsapershop>
+  ----------------------------------------------------------------------------------------------------
 
-The Capacitor project wraps the live PHP shop at `https://rwandanzizagroup.rw`; the website and its SQLite database must remain online, and the app requires an internet connection. This is a remote website wrapper rather than a bundled/offline copy of the PHP application. Capacitor's `server.url` setting is intended for development/live reload and is not recommended by Capacitor for production store builds. The Android and iOS launcher icons are generated from the root `logo.png`. Review the current Google Play and Apple App Store requirements before submitting this kind of app.
+The Word document submitted with this report contains the practical
+screenshots and implementation evidence for the project.
 
-Install Node.js 22 or newer, then from the project root install the dependencies and sync the included native projects:
+## 3. Application Technology Stack
 
-```sh
-npm install
-npx cap sync
+The repository and Docker configuration identify the following
+application technologies:
+
+-   **PHP 8.3** for server-side application logic.
+-   **Apache HTTP Server** as the web server.
+-   **SQLite** for application data storage through PHP PDO SQLite.
+-   **HTML, CSS and JavaScript** for the user interface and client-side
+    behaviour.
+-   **Composer** for PHP dependency management.
+-   **Node.js/npm** for the JavaScript package dependencies included in
+    the repository.
+-   **Docker** for packaging the application and its runtime
+    dependencies.
+
+The Dockerfile uses a Composer dependency stage and a PHP 8.3 Apache
+runtime stage. It installs the PDO SQLite extension, enables Apache URL
+rewriting and exposes port 80.
+
+## 4. DevOps Tools and Their Responsibilities
+
+  -----------------------------------------------------------------------
+  Tool                                Responsibility in this project
+  ----------------------------------- -----------------------------------
+  Jira                                Planning project requirements,
+                                      tasks, sprint activities and
+                                      progress.
+
+  Git                                 Tracking source-code changes and
+                                      supporting branches and commits.
+
+  GitHub                              Hosting the source repository, pull
+                                      requests and code review.
+
+  Jenkins                             Automating source checkout,
+                                      pipeline stages, dependency audits,
+                                      image building and deployment.
+
+  Docker                              Building a consistent application
+                                      image.
+
+  Docker Hub                          Hosting the project's Docker image
+                                      repository.
+
+  SSH/SCP                             Securely transferring the
+                                      deployment package to the hosting
+                                      server.
+
+  Spaceship/cPanel hosting            Hosting the live application.
+
+  Prometheus, Grafana and cAdvisor    Monitoring technologies
+                                      demonstrated in the submitted
+                                      evidence.
+  -----------------------------------------------------------------------
+
+## 5. DevOps Workflow and Implementation
+
+### 5.1 Plan --- Jira
+
+Jira was used to organize the project and track the work required to
+implement TSAPER SHOP and its DevOps pipeline.
+
+The planning activities included:
+
+1.  Creating and configuring the TSAPERSHOP Jira project/space.
+2.  Configuring work types and workflow statuses.
+3.  Connecting the project with the GitHub repository.
+4.  Creating implementation tasks.
+5.  Organizing tasks into a sprint and scheduling the work.
+6.  Using the task board to follow progress.
+
+This planning stage helped divide the project into manageable activities
+and track work from development through deployment.
+
+### 5.2 Code --- Git and GitHub
+
+Git was used for source-code version control, while GitHub hosted the
+TSAPERSHOP repository.
+
+Repository: [pabon25/TSAPERSHOP](https://github.com/pabon25/TSAPERSHOP)
+
+The implementation activities included:
+
+1.  Creating the GitHub repository.
+2.  Cloning the repository into the local development environment.
+3.  Developing the application using PHP, SQLite, JavaScript, HTML and
+    CSS.
+4.  Committing changes and pushing them to GitHub.
+5.  Using Jira task references in commit messages (Smart Commit
+    workflow).
+6.  Creating a separate branch for changes.
+7.  Opening a pull request, reviewing the changes and merging approved
+    changes into the main branch.
+
+The pull-request workflow provides a review point before changes are
+merged into the main branch monitored by Jenkins.
+
+### 5.3 Build --- Docker
+
+Docker was introduced to package the application and its runtime
+requirements into a reproducible image.
+
+The repository contains a `Dockerfile` and `.dockerignore`.
+
+The Dockerfile:
+
+-   Uses Composer to install production PHP dependencies.
+-   Uses the `php:8.3-apache` runtime image.
+-   Installs the SQLite development library and PHP PDO SQLite
+    extension.
+-   Enables Apache URL rewriting.
+-   Copies the application and Composer vendor dependencies into the
+    image.
+-   Creates storage and uploads directories.
+-   Declares persistent volumes for application storage and uploads.
+-   Exposes port 80.
+
+The image can be built from the repository root with:
+
+``` bash
+docker build -t tsapershop:latest .
 ```
 
-Open the native projects with `npm run cap:open:android` or `npm run cap:open:ios`. If you intentionally remove a platform folder and need to recreate it, run `npx cap add android` or `npx cap add ios` before syncing. Android builds require Android Studio and its SDK. The iOS project files can be generated on Windows, but building and signing the iOS app requires macOS with Xcode. Before publishing, confirm the app ID `rw.rwandanzizagroup` is available and appropriate for your store accounts. If the website domain changes, update `capacitor.config.json` and `www/index.html`, then sync the native projects.
+A local image can be inspected with:
 
-The debug APK is signed with Android's test key and may trigger unknown-source or Play Protect checks when sideloaded. The app cannot suppress or bypass those security checks, and no sideloaded build can be guaranteed warning-free. For wider distribution, build a release signed with the publisher's own protected key and distribute through Google Play testing or production; Play Protect still makes the final decision.
-
-## Contact form and Gmail SMTP
-
-The storefront navigation includes a separate category bar and a Contact page with WhatsApp and email options. The email form uses PHPMailer; install its locked dependency from the project root with `composer install`.
-
-To enable email delivery with Gmail, first enable 2-Step Verification on the Gmail account and create a new Google App Password. Do not use the account's normal Gmail password or reuse an app password shared elsewhere. For XAMPP, copy `.env.example` to `.env` in the project root, then set the values there. The application reads `.env` automatically; `.env` is ignored by Git and must never be committed:
-
-```ini
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USERNAME=mapaci25@gmail.com
-SMTP_PASSWORD="your newly generated Google App Password"
+``` bash
+docker images tsapershop
 ```
 
-Keep the Gmail address in `SMTP_USERNAME` as the authenticated sender. By default, contact form messages go to the email address or addresses set for administrator accounts under **Admin → Profile**. Set `CONTACT_EMAIL_TO` in `.env` only if you need to override the administrator recipients. After saving `.env`, reload the Contact page. The form is enabled once PHPMailer, SMTP credentials, and at least one valid administrator recipient are configured. After a contact message is delivered, the sender receives an automatic acknowledgement asking them not to reply to it.
+The project evidence documents creating a container and testing the
+application locally on port 8050. The exact host-to-container port
+mapping should be taken from the Docker run command used during
+implementation.
+
+### 5.4 Test --- Automated Pipeline Checks
+
+Jenkins contains a `Test` stage. In the currently committed Jenkinsfile,
+this stage prints messages indicating that application tests are running
+and completed. It does not yet execute functional test cases.
+
+The Jenkinsfile also contains a separate `Security Testing` stage that
+runs:
+
+``` bash
+composer audit --locked
+npm audit
+```
+
+These commands check the locked Composer and npm dependencies for
+reported security vulnerabilities.
+
+**Testing status:** Dependency security audit commands are configured in
+the pipeline. Functional application tests are not yet implemented in
+the committed `Test` stage. Therefore, the pipeline's successful
+completion should not be described as proof that automated functional
+tests passed.
+
+The submitted Word document contains screenshots of the Jenkins pipeline
+and the practical testing activities.
+
+### 5.5 Continuous Integration --- Jenkins
+
+Jenkins is used to automate the integration and delivery workflow when
+changes are pushed to GitHub.
+
+The repository contains a `Jenkinsfile` defining a declarative pipeline.
+It uses source-control polling:
+
+``` groovy
+triggers {
+    pollSCM('H/2 * * * *')
+}
+```
+
+This configures Jenkins to check the source repository approximately
+every two minutes.
+
+The pipeline includes these stages:
+
+1.  **Checkout:** Retrieves source code using `checkout scm`.
+2.  **Test:** Runs the currently defined application-test stage
+    (placeholder messages).
+3.  **Security Testing:** Executes Composer and npm dependency audits.
+4.  **Build Docker Image:** Builds a Docker image tagged with the
+    Jenkins build number.
+5.  **Verify Docker Image:** Lists the generated image to verify that it
+    exists locally.
+6.  **Deploy to Spaceship:** Packages the application and transfers it
+    to the live hosting environment.
+
+The Jenkins pipeline also defines post-build actions to report
+successful or failed execution and to indicate when pipeline execution
+has finished.
+
+### 5.6 Release --- Docker Image
+
+Docker is used to create versioned application images.
+
+The Jenkinsfile builds the image using the Jenkins build number:
+
+``` bash
+docker build -t tsapershop:<BUILD_NUMBER> .
+```
+
+The image is then inspected locally through the verification stage.
+
+A Docker Hub repository is also available:
+
+[bleccy25/tsapershop](https://hub.docker.com/repository/docker/bleccy25/tsapershop)
+
+The practical evidence document includes screenshots of the Docker Hub
+repository and image publishing activities.
+
+**Implementation clarification:** The currently committed Jenkinsfile
+builds and verifies a local Docker image. It does not contain a Docker
+Hub login or image-push command. The Docker Hub publishing activity is
+documented separately in the practical evidence and should not be
+presented as an automated Jenkins pipeline stage.
+
+### 5.7 Deploy --- Live Hosting Environment
+
+The application is deployed to the live domain:
+
+<https://tsapershop.cypadi.com/>
+
+The Jenkins deployment stage uses SSH credentials stored in Jenkins. It
+creates a ZIP package while excluding files such as `.git`, environment
+files, `node_modules` and the ZIP itself.
+
+The deployment process then:
+
+1.  Prepares SSH key permissions for the Jenkins execution account.
+2.  Creates the deployment ZIP archive.
+3.  Transfers the archive to the remote hosting directory using SCP.
+4.  Connects to the server using SSH.
+5.  Extracts the application files into the deployment directory.
+6.  Removes the temporary deployment archive.
+7.  Reports deployment success or failure in the pipeline output.
+
+The committed Jenkinsfile therefore implements source-package deployment
+to the Spaceship/cPanel hosting directory. Although Docker is used to
+build an application image, this deployment stage does not start or
+update a Docker container on the live server.
+
+The practical evidence document includes screenshots of DNS
+configuration, SSH key configuration, Jenkins credentials, file
+transfer, deployment output and the live website.
+
+### 5.8 Operate and Monitor
+
+Monitoring is important after deployment because it helps identify
+availability and resource-performance issues.
+
+The submitted practical evidence includes:
+
+-   Hosting monitoring statistics.
+-   cAdvisor resource-usage monitoring.
+-   Grafana dashboards with Prometheus metrics.
+
+These tools support observation of server/container resource usage and
+performance.
+
+The Word document provides screenshots for the monitoring activities.
+The repository's Jenkinsfile does not configure Prometheus, Grafana or
+cAdvisor, so these should be treated as a separate monitoring setup
+rather than stages of the Jenkins pipeline.
+
+## 6. CI/CD Pipeline Summary
+
+The implemented delivery flow can be summarized as follows:
+
+``` text
+Jira Planning
+     |
+     v
+Developer changes source code
+     |
+     v
+Git commit and push to GitHub
+     |
+     v
+Jenkins checks repository (approximately every 2 minutes)
+     |
+     v
+Checkout source code
+     |
+     v
+Application test stage
+     |
+     v
+Composer and npm security audits
+     |
+     v
+Build Docker image
+     |
+     v
+Verify local Docker image
+     |
+     v
+Create deployment ZIP package
+     |
+     v
+Transfer package using SCP/SSH
+     |
+     v
+Extract files on Spaceship hosting
+     |
+     v
+Live TSAPER SHOP application
+     |
+     v
+Operate and monitor
+```
+
+The Docker Hub image repository is part of the project's
+image-publishing workflow. The current Jenkinsfile does not
+automatically push the image to Docker Hub.
+
+## 7. Change and Deployment Verification
+
+A change was made on a separate Git branch to demonstrate the
+source-code management and delivery process.
+
+The practical workflow documented in the evidence file was:
+
+1.  Make a change to the application.
+2.  Create and switch to a separate Git branch.
+3.  Commit and push the change.
+4.  Open a pull request on GitHub.
+5.  Review the proposed changes.
+6.  Merge the pull request when the review is satisfactory.
+7.  Allow Jenkins to detect the updated repository.
+8.  Inspect the Jenkins build and deployment console output.
+9.  Open the live website and verify that the updated content is
+    visible.
+
+This demonstrates the relationship between source-code changes,
+repository management, Jenkins pipeline execution and the deployed
+application.
+
+## 8. Testing and Evidence
+
+The practical implementation evidence is provided in the accompanying
+Word document:
+
+**MASENGESHO Pacifique 26RP00185 DEVOPS.docx**
+
+The document contains screenshots covering the following areas:
+
+  -----------------------------------------------------------------------
+  Evidence area                       What the screenshots demonstrate
+  ----------------------------------- -----------------------------------
+  Jira planning                       Project configuration, tasks,
+                                      sprint and task board.
+
+  Git and GitHub                      Repository creation, cloning, code
+                                      development and commits.
+
+  Smart Commit                        Linking commit activity with Jira
+                                      tasks.
+
+  Docker                              Dockerfile configuration, image
+                                      building and container execution.
+
+  Docker Hub                          Repository creation and image
+                                      publishing activity.
+
+  Jenkins                             Pipeline configuration, source
+                                      polling and console output.
+
+  Security checks                     Jenkins dependency-audit stage
+                                      configuration and execution
+                                      evidence.
+
+  Deployment                          DNS, SSH credentials, file transfer
+                                      and deployment output.
+
+  Live application                    Access to TSAPER SHOP after
+                                      deployment.
+
+  Change verification                 Branch creation, pull request,
+                                      review, merge and updated live
+                                      content.
+
+  Monitoring                          Hosting statistics, cAdvisor and
+                                      Grafana/Prometheus screenshots.
+  -----------------------------------------------------------------------
+
+### Test result interpretation
+
+The evidence should be interpreted according to what was actually
+executed:
+
+-   The live website is publicly accessible.
+-   The Jenkinsfile contains source checkout, dependency-audit, Docker
+    build/image verification and SSH/SCP deployment stages.
+-   The functional application-test stage is currently a placeholder.
+-   Security audit results should be reported using the actual Jenkins
+    console output.
+-   The change-verification screenshots demonstrate the documented
+    pull-request and deployment workflow.
+-   Monitoring screenshots provide practical monitoring evidence, but do
+    not by themselves establish a fully automated monitoring integration
+    with Jenkins.
+
+## 9. Security and Configuration Considerations
+
+The implementation uses Jenkins-managed SSH credentials rather than
+placing the private deployment key directly in the deployment commands.
+
+The deployment packaging command excludes environment files and Git
+metadata. This helps prevent accidental transfer of sensitive
+configuration and unnecessary repository data.
+
+Additional recommended practices include:
+
+-   Keep `.env` files, private keys, passwords and tokens out of Git.
+-   Use Jenkins credentials for deployment secrets.
+-   Restrict SSH access to authorized users.
+-   Keep PHP, Composer and npm dependencies updated.
+-   Review Composer and npm audit findings before release.
+-   Back up the SQLite database and uploaded product images.
+-   Use persistent storage for database and uploaded files.
+-   Avoid exposing database files or administrative credentials
+    publicly.
+-   Use HTTPS for public application access.
+
+## 10. Challenges and Lessons Learned
+
+The project demonstrates several practical DevOps concepts:
+
+1.  **Version control:** Branching and pull requests help control and
+    review source-code changes.
+2.  **Automation:** Jenkins reduces repetitive manual work by checking
+    the repository and executing pipeline stages.
+3.  **Containerization:** Docker packages the application with its
+    runtime requirements.
+4.  **Security:** Dependency auditing helps identify known
+    vulnerabilities in project dependencies.
+5.  **Deployment:** SSH and SCP provide a repeatable way to transfer
+    application files to the live hosting environment.
+6.  **Monitoring:** Hosting statistics and monitoring tools help observe
+    application infrastructure after deployment.
+
+The implementation also identifies opportunities for improvement,
+particularly adding executable functional tests, automating Docker Hub
+image publishing, and integrating monitoring configuration and alerting
+into a documented operational process.
+
+## 11. Conclusion
+
+The TSAPER SHOP project applies DevOps practices to a real, publicly
+accessible e-commerce application. Jira was used for planning, Git and
+GitHub for source-code management, Docker for container image creation,
+and Jenkins for automating source checkout, dependency security checks,
+image building and deployment to the live hosting environment.
+
+The project also demonstrates change management through Git branches and
+pull requests, as well as operational monitoring evidence using hosting
+statistics, cAdvisor and Grafana/Prometheus.
+
+The implementation provides a practical foundation for continuous
+integration and delivery. Further improvements, including executable
+functional tests and automated Docker Hub publishing, can strengthen the
+pipeline and increase the level of automation.
+
+## 12. References and Project Links
+
+-   **Live application:** https://tsapershop.cypadi.com/
+-   **GitHub repository:** https://github.com/pabon25/TSAPERSHOP
+-   **Docker Hub repository:**
+    https://hub.docker.com/repository/docker/bleccy25/tsapershop
+-   **Jenkins pipeline definition:** `Jenkinsfile` in the GitHub
+    repository.
+-   **Docker build definition:** `Dockerfile` in the GitHub repository.
+-   **Practical implementation evidence:** Accompanying Word document
+    submitted with this report.
+
+------------------------------------------------------------------------
+
+**Prepared by:** MASENGESHO Pacifique\
+**Registration Number:** 26RP00185\
+**Course:** ITLDO801 -- Development Operations
