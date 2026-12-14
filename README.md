@@ -257,7 +257,7 @@ The image is then inspected locally through the verification stage.
 
 A Docker Hub repository is also available:
 
-[bleccy25/tsapershop](https://hub.docker.com/repository/docker/bleccy25/tsapershop)
+[bleccy25/tsapershop](https://hub.docker.com/r/bleccy25/tsapershop)
 
 The practical evidence document includes screenshots of the Docker Hub
 repository and image publishing activities.
@@ -520,7 +520,7 @@ pipeline and increase the level of automation.
 -   **Live application:** https://tsapershop.cypadi.com/
 -   **GitHub repository:** https://github.com/pabon25/TSAPERSHOP
 -   **Docker Hub repository:**
-    https://hub.docker.com/repository/docker/bleccy25/tsapershop
+   [https://hub.docker.com/r/bleccy25/tsapershop](https://hub.docker.com/r/bleccy25/tsapershop)
 -   **Jenkins pipeline definition:** `Jenkinsfile` in the GitHub
     repository.
 -   **Docker build definition:** `Dockerfile` in the GitHub repository.
