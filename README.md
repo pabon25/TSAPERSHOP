@@ -36,7 +36,8 @@ Spaceship/cPanel hosting environment for the live website.
 
   GitHub source repository            <https://github.com/pabon25/TSAPERSHOP>
 
-  Docker Hub repository               <https://hub.docker.com/repository/docker/bleccy25/tsapershop>
+  Docker Hub repository               <https://hub.docker.com/r/bleccy25/tsapershop>
+
   ----------------------------------------------------------------------------------------------------
 
 The Word document submitted with this report contains the practical
@@ -164,6 +165,11 @@ The image can be built from the repository root with:
 
 ``` bash
 docker build -t tsapershop:latest .
+```
+The image can be pulled from online repository using:
+
+``` bash
+docker pull bleccy25/tsapershop:latest
 ```
 
 A local image can be inspected with:
