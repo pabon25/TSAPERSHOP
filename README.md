@@ -1,4 +1,4 @@
-# TSAPER SHOP --- DevOps Implementation Report
+# TSAPER SHOP -- DevOps Implementation Report
 
 **Individual DevOps Project**\
 **Course:** ITLDO801 -- Development Operations\
